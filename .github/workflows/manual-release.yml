@@ -1,0 +1,22 @@
+name: Manual Snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel
+        required: true
+        default: canary
+        type: choice
+        options: [canary, beta, stable]
+      dry_run:
+        description: Dry run only
+        type: boolean
+        default: true
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Channel=${{ inputs.channel }} DryRun=${{ inputs.dry_run }}"

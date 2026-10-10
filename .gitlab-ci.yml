@@ -1,0 +1,61 @@
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+lint:
+  stage: lint
+  image: alpine:3.21
+  script:
+    - apk add --no-cache bash
+    - bash scripts/check-lock.sh
+
+test:sqlite:
+  stage: test
+  needs: [lint]
+  image: alpine:3.21
+  script:
+    - apk add --no-cache bash
+    - bash scripts/emit-long-log.sh
+
+test:memory:
+  stage: test
+  needs: [lint]
+  image: alpine:3.21
+  script:
+    - apk add --no-cache bash
+    - echo "Running memory-store suite"
+    - bash scripts/check-lock.sh
+
+test:experimental:
+  stage: test
+  needs: [lint]
+  image: alpine:3.21
+  allow_failure: true
+  script:
+    - echo "Experimental fuzz probe failed (allowed to fail)"
+    - exit 1
+
+build:
+  stage: build
+  needs: [test:sqlite, test:memory]
+  image: alpine:3.21
+  script:
+    - mkdir -p dist
+    - cp appleseed.toml appleseed.lock dist/
+    - echo "appleseed 0.5.0" > dist/BUILD_INFO.txt
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 30 days
+
+deploy:staging:
+  stage: deploy
+  needs: [build]
+  image: alpine:3.21
+  when: manual
+  environment:
+    name: staging
+  script:
+    - echo "Manual deploy to staging complete"

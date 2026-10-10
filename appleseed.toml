@@ -1,0 +1,10 @@
+# Appleseed workspace configuration
+[workspace]
+name = "orchard-default"
+cache_dir = ".appleseed/cache"
+parallel_jobs = 4
+strict_checksums = true
+
+[mirrors]
+primary = "https://artifacts.woodworked.example/v1"
+fallback = "https://mirror-eu.woodworked.example/v1"

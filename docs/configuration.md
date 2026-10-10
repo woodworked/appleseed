@@ -1,0 +1,10 @@
+# Configuration Reference
+
+## Workspace Keys
+
+| Key | Type | Default | Description |
+| --- | --- | --- | --- |
+| `workspace.name` | string | required | Human-readable workspace identifier |
+| `workspace.cache_dir` | path | `.appleseed/cache` | Local content-addressed cache |
+| `workspace.parallel_jobs` | integer | `4` | Concurrent fetch workers |
+| `workspace.strict_checksums` | boolean | `true` | Refuse entries without SHA-256 |

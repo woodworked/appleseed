@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check formatting and annotations
+        run: |
+          echo "::notice file=src/engine/planner.rs,line=14::Planner edge cap verified"
+          echo "::warning file=src/net/retry.rs,line=1::Consider jitter in exponential backoff"
+          bash scripts/check-lock.sh
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [sqlite-store, memory-store]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run suite (${{ matrix.profile }})
+        run: |
+          echo "Running profile=${{ matrix.profile }}"
+          bash scripts/emit-long-log.sh
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package build artifact
+        run: |
+          mkdir -p dist
+          cp appleseed.toml appleseed.lock dist/
+          echo "appleseed 0.5.0" > dist/BUILD_INFO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appleseed-dist
+          path: dist/
+
+  deploy-preview:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: echo "Deployed preview snapshot"

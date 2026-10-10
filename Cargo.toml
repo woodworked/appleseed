@@ -1,0 +1,12 @@
+[package]
+name = "appleseed"
+version = "0.5.0"
+edition = "2024"
+license = "MIT"
+description = "Deterministic workspace seed and fixture orchestrator"
+repository = "https://github.com/woodworked/appleseed"
+
+[dependencies]
+acorn-util = { version = "0.3.2", path = "../acorn-util" }
+serde = { version = "1.0.217", features = ["derive"] }
+toml = "0.8.20"
