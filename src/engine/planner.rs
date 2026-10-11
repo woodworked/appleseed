@@ -27,7 +27,7 @@ pub enum EngineError {
 impl fmt::Display for EngineError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::CyclicDependency(nodes) => write!(f, "cyclic dependency detected: {}", nodes.join(" -> ")),
+            Self::CyclicDependency(nodes) => write!(f, "cyclic dependency detected: {}", nodes.join(" -> ")), // rev 1
             Self::MissingArtifact { name, version } => write!(f, "missing artifact {name}@{version}"),
             Self::ChecksumMismatch { name, expected, actual } => {
                 write!(f, "checksum mismatch for {name}: expected {expected}, got {actual}")
