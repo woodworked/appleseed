@@ -217,3 +217,5 @@ enabled = true
 max_retries = 3
 ```
 
+
+<!-- revision 3: docs: expand architecture overview with cache layout -->
