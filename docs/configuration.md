@@ -8,3 +8,5 @@
 | `workspace.cache_dir` | path | `.appleseed/cache` | Local content-addressed cache |
 | `workspace.parallel_jobs` | integer | `4` | Concurrent fetch workers |
 | `workspace.strict_checksums` | boolean | `true` | Refuse entries without SHA-256 |
+
+<!-- revision 10: docs(config): document strict_checksums default -->
