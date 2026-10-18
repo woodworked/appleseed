@@ -117,7 +117,7 @@ impl Planner {
         Ok(())
     }
 
-    pub fn mark_installed(&mut self, name: impl Into<String>, sha256: impl Into<String>) {
+    pub fn mark_installed(&mut self, name: impl Into<String>, sha256: impl Into<String>) { // rev 11
         self.installed.insert(name.into(), sha256.into());
     }
 
