@@ -10,3 +10,5 @@
 | `workspace.strict_checksums` | boolean | `true` | Refuse entries without SHA-256 |
 
 <!-- revision 10: docs(config): document strict_checksums default -->
+
+<!-- revision 20: docs(config): document strict_checksums default -->
