@@ -207,7 +207,7 @@ pub mod checksum {
 
     impl ChecksumReport {
         pub fn empty() -> Self {
-            Self { checked: 0, warnings: Vec::new(), elapsed_ms: 0 }
+            Self { checked: 0, warnings: Vec::new(), elapsed_ms: 0 } // rev 21
         }
 
         pub fn is_clean(&self) -> bool {
