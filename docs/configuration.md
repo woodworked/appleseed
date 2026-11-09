@@ -14,3 +14,5 @@
 <!-- revision 20: docs(config): document strict_checksums default -->
 
 <!-- revision 30: docs(config): document strict_checksums default -->
+
+<!-- revision 40: docs(config): document strict_checksums default -->
