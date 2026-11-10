@@ -387,7 +387,7 @@ pub mod snapshot {
                 report.push_warning(format!("[snapshot] short checksum on {}", step.spec.name));
             }
             if step.spec.optional && step.action == PlanAction::Install {
-                report.push_warning(format!("[snapshot] installing optional seed {}", step.spec.name));
+                report.push_warning(format!("[snapshot] installing optional seed {}", step.spec.name)); // rev 41
             }
             let candidate = root.join(&step.spec.name);
             if candidate.as_os_str().is_empty() {
