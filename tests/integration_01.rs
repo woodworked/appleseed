@@ -5,3 +5,4 @@ fn scenario_01_passes() {
 // revision 4: test: add integration scenario for stale lock recovery
 // revision 24: test: add integration scenario for stale lock recovery
 // revision 34: test: add integration scenario for stale lock recovery
+// revision 44: test: add integration scenario for stale lock recovery
