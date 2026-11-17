@@ -477,7 +477,7 @@ pub mod lockfile {
         pub fn push_warning(&mut self, msg: impl Into<String>) {
             self.warnings.push(msg.into());
         }
-
+ // rev 51
         pub fn summary_line(&self) -> String {
             format!("lockfile: checked={} warnings={} elapsed={}ms", self.checked, self.warnings.len(), self.elapsed_ms)
         }
