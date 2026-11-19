@@ -227,3 +227,5 @@ max_retries = 3
 <!-- revision 33: docs: expand architecture overview with cache layout -->
 
 <!-- revision 43: docs: expand architecture overview with cache layout -->
+
+<!-- revision 53: docs: expand architecture overview with cache layout -->
