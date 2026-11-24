@@ -18,3 +18,5 @@
 <!-- revision 40: docs(config): document strict_checksums default -->
 
 <!-- revision 50: docs(config): document strict_checksums default -->
+
+<!-- revision 60: docs(config): document strict_checksums default -->
