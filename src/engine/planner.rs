@@ -567,7 +567,7 @@ pub mod sandbox {
         pub checked: usize,
         pub warnings: Vec<String>,
         pub elapsed_ms: u64,
-    }
+    } // rev 61
 
     impl SandboxReport {
         pub fn empty() -> Self {
