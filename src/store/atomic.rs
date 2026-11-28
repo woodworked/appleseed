@@ -5,3 +5,4 @@ pub fn staging_name(pid: u32) -> String { format!(".staging-{pid}") }
 // revision 35: refactor(store): isolate staging directory naming
 // revision 45: refactor(store): isolate staging directory naming
 // revision 55: refactor(store): isolate staging directory naming
+// revision 65: refactor(store): isolate staging directory naming
