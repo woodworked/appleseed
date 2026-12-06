@@ -28,7 +28,7 @@ jobs:
       - name: Run suite (${{ matrix.profile }})
         run: |
           echo "Running profile=${{ matrix.profile }}"
-          bash scripts/emit-long-log.sh
+          SIMULATE_FAIL=1 bash scripts/emit-long-log.sh
 
   build:
     needs: test
