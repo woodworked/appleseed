@@ -17,6 +17,25 @@ jobs:
           echo "::warning file=src/net/retry.rs,line=1::Consider jitter in exponential backoff"
           bash scripts/check-lock.sh
 
+  merge-queue-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge queue soak check
+        run: |
+          if [ "${{ github.event_name }}" = "merge_group" ]; then
+            if [ -f .fail-in-merge-queue ]; then
+              echo "::error::Merge queue integration check failed (.fail-in-merge-queue present)"
+              sleep 20
+              exit 1
+            fi
+            echo "Running 9-minute merge queue integration soak..."
+            sleep 540
+          else
+            echo "Fast PR check complete"
+            sleep 3
+          fi
+
   test:
     needs: lint
     runs-on: ubuntu-latest
